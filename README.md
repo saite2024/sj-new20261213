@@ -21,3 +21,5 @@
 |---|---|
 | [仓库观察记录.md](仓库观察记录.md) | 唯一记录源:观察列表 + 项目速查 + 待处理队列 + 交接记录 + 规程 |
 | [WORKFLOW.md](WORKFLOW.md) | 给 AI 的操作手册:角色分工、网络约束、git 流程、与本记录的关系 |
+| [tools/check.py](tools/check.py) | 规程第 8 条自检的机器实现,AI 每轮收工前必跑 |
+| [tools/refresh.py](tools/refresh.py) | 经 GitHub API 批量刷新全部条目数据,输出建议改动清单(只读) |
