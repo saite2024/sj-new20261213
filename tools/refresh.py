@@ -24,10 +24,13 @@ from pathlib import Path
 DEFAULT = Path(__file__).resolve().parent.parent / "仓库观察记录.md"
 API = "https://api.github.com"
 
+# 主表正则与 tools/check.py 保持一致:兼容「备注/相关网站」两列(第9/10列)。
+# 组序号:1=编号 2=录入日期 3=仓库名 4=分类 5=仓库地址 6=简介 7=订阅地址
+#         8=上次更新时间(pushed_at) 9=备注 10=相关网站
 RE_MAIN = re.compile(
     r"^\| (\d{3}) \| (\d{4}-\d{2}-\d{2}) \| ◆ ([^|\s]+) \| ([^|]+?) \|"
-    r" (https://github\.com/[\w.-]+/[\w.-]+) \| [^|]*? \|"
-    r" https://\S+ \| (\d{4}-\d{2}-\d{2}) \| ?$"
+    r" (https://github\.com/[\w.-]+/[\w.-]+) \| ([^|]*?) \|"
+    r" (https://\S+) \| (\d{4}-\d{2}-\d{2})(?: \| ([^|]*?) \|(?: ([^|]*?) \|)?)?$"
 )
 RE_SPEED_HEAD = re.compile(r"^### (\d{3}) ◆ ")
 RE_META_STAR = re.compile(r"⭐\s*([\d,]+)\s*/\s*Issue\s*(\d+)")
@@ -57,11 +60,23 @@ def parse(path):
             break
     if s is None or e is None:
         sys.exit("错误:记录文件缺少「观察列表/项目速查」章节")
+    RE_ROW = re.compile(r"^\| \d{3} \|")  # 主表任意数据行(含格式已漂移的行)
+    data_lines = [ln for ln in lines[s + 1 : e] if RE_ROW.match(ln)]
     rows = []
-    for ln in lines[s + 1 : e]:
+    unparsed = []
+    for ln in data_lines:
         m = RE_MAIN.match(ln)
         if m:
-            rows.append({"num": m.group(1), "repo": m.group(3), "pushed": m.group(6)})
+            rows.append({"num": m.group(1), "repo": m.group(3), "pushed": m.group(8)})
+        else:
+            unparsed.append(ln.strip()[:70])
+    # 护栏:正则与表格结构必须完全一致,拒绝"部分行漏解析仍静默跑"的带病状态。
+    # (R19/R20 加列后旧正则 0/25 匹配却静默成功,每日检查空转,故此护栏是硬要求。)
+    if not rows or unparsed:
+        detail = "\n  ".join(unparsed[:5])
+        sys.exit(f"错误:主表 {len(data_lines)} 行中解析成功 {len(rows)} 行,"
+                 f"漏解析 {len(unparsed)} 行 —— 正则与表格结构不符(可能新增/改动了列),"
+                 f"拒绝静默空转。请检查 RE_MAIN。\n  漏解析样例:\n  {detail}")
     metas = {}
     cur = None
     for ln in lines[e:]:
