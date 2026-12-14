@@ -27,7 +27,7 @@ DEFAULT = Path(__file__).resolve().parent.parent / "仓库观察记录.md"
 RE_MAIN = re.compile(
     r"^\| (\d{3}) \| (\d{4}-\d{2}-\d{2}) \| ◆ ([^|\s]+) \| ([^|]+?) \|"
     r" (https://github\.com/[\w.-]+/[\w.-]+) \| ([^|]*?) \|"
-    r" (https://\S+) \| (\d{4}-\d{2}-\d{2})(?: \| ([^|]*?) \|)?$"
+    r" (https://\S+) \| (\d{4}-\d{2}-\d{2})(?: \| ([^|]*?) \|(?: ([^|]*?) \|)?)?$"
 )
 RE_SPEED_HEAD = re.compile(r"^### (\d{3}) ◆ ([^|\s]+) *$")
 RE_META = re.compile(r"^[^·]+ · [^·]+ · [^·]+ · \d{4}-\d{2}-\d{2}（[^）]*）$")
@@ -37,7 +37,7 @@ RE_EVAL = re.compile(r"^评价：(.*)$")
 RE_SEP = re.compile(r"^\|[\s:\-|]*\|?\s*$")
 RE_HANDOVER = re.compile(r"^\| (R\d+(?:[–-]R?\d+)?) \|")
 
-LIMITS = {"intro": 80, "hl": 200, "note": 200, "eval": 40, "note_col": 120}
+LIMITS = {"intro": 80, "hl": 200, "note": 200, "eval": 40, "note_col": 120, "site": 200}
 BASELINE = 24
 
 
@@ -113,14 +113,17 @@ def main():
         if not m:
             errors.append(f"[主表] 字段数/格式不符: {ln.strip()[:70]}…")
             continue
-        num, d1, repo, cat, url, intro, atom, d2, note_col = m.groups()
+        num, d1, repo, cat, url, intro, atom, d2, note_col, site_col = m.groups()
         main_rows.append({
             "num": num, "date": d1, "repo": repo, "cat": cat.strip(),
             "url": url, "intro": intro.strip(), "atom": atom, "pushed": d2,
             "note_col": (note_col or "").strip(),
+            "site_col": (site_col or "").strip(),
         })
         if len(main_rows[-1]["note_col"]) > LIMITS["note_col"]:
             errors.append(f"[主表 {num}] 备注超 {LIMITS['note_col']} 字(现 {len(main_rows[-1]['note_col'])})")
+        if len(main_rows[-1]["site_col"]) > LIMITS["site"]:
+            errors.append(f"[主表 {num}] 相关网站超 {LIMITS['site']} 字(现 {len(main_rows[-1]['site_col'])})")
         if len(intro.strip()) > LIMITS["intro"]:
             errors.append(f"[主表 {num}] 简介超 {LIMITS['intro']} 字(现 {len(intro.strip())})")
         if atom.rstrip("/") != url.rstrip("/") + "/releases.atom":
