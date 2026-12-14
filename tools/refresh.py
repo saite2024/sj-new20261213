@@ -33,7 +33,7 @@ RE_MAIN = re.compile(
     r" (https://\S+) \| (\d{4}-\d{2}-\d{2})(?: \| ([^|]*?) \|(?: ([^|]*?) \|)?)?$"
 )
 RE_SPEED_HEAD = re.compile(r"^### (\d{3}) ◆ ")
-RE_META_STAR = re.compile(r"⭐\s*([\d,]+)\s*/\s*Issue\s*(\d+)")
+RE_META_STAR = re.compile(r"⭐\s*([\d,]+)\s*/\s*Issue\s*([\d,]+)")
 RE_META_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})（([^）]*)）")
 
 
@@ -91,7 +91,7 @@ def parse(path):
         ms = RE_META_STAR.search(meta)
         md = RE_META_DATE.search(meta)
         r["stars"] = ms.group(1) if ms else ""
-        r["issues"] = ms.group(2) if ms else ""
+        r["issues"] = ms.group(2).replace(",", "") if ms else ""
         r["version"] = md.group(2) if md else ""
     return rows
 
