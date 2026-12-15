@@ -1,0 +1,372 @@
+[
+  {
+    "num": "001",
+    "repo": "RoutineMiku/apkstart",
+    "actions": [],
+    "api": {
+      "stars": 12381,
+      "issues": 174,
+      "pushed": "2026-12-01",
+      "full_name": "RoutineMiku/apkstart",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v0.6.6"
+    }
+  },
+  {
+    "num": "002",
+    "repo": "anefzaoui/misterdownloadmanager",
+    "actions": [
+      "版本 v0.5.2 → v0.6.0",
+      "主表「上次更新时间」→ 2026-12-15"
+    ],
+    "api": {
+      "stars": 24516,
+      "issues": 59,
+      "pushed": "2026-12-15",
+      "full_name": "anefzaoui/misterdownloadmanager",
+      "archived": false,
+      "license": "GPL-3.0",
+      "latest": "v0.6.0"
+    }
+  },
+  {
+    "num": "003",
+    "repo": "huaotem-bot/GeZi-downloader",
+    "actions": [],
+    "api": {
+      "stars": 5531,
+      "issues": 47,
+      "pushed": "2026-12-06",
+      "full_name": "huaotem-bot/GeZi-downloader",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v2.4.5"
+    }
+  },
+  {
+    "num": "004",
+    "repo": "chadyi/StudyOnTV",
+    "actions": [],
+    "api": {
+      "stars": 1988,
+      "issues": 13,
+      "pushed": "2026-12-13",
+      "full_name": "chadyi/StudyOnTV",
+      "archived": false,
+      "license": "NOASSERTION",
+      "latest": "v0.6.8"
+    }
+  },
+  {
+    "num": "005",
+    "repo": "Panniantong/Agent-Reach",
+    "actions": [],
+    "api": {
+      "stars": 120384,
+      "issues": 230,
+      "pushed": "2026-12-12",
+      "full_name": "Panniantong/Agent-Reach",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v1.6.2"
+    }
+  },
+  {
+    "num": "006",
+    "repo": "aimod-cc/Agent2API",
+    "actions": [
+      "版本 v3.6.9 → v3.6.10"
+    ],
+    "api": {
+      "stars": 3742,
+      "issues": 13,
+      "pushed": "2026-12-14",
+      "full_name": "aimod-cc/Agent2API",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v3.6.10"
+    }
+  },
+  {
+    "num": "007",
+    "repo": "firecrawl/firecrawl",
+    "actions": [],
+    "api": {
+      "stars": 220449,
+      "issues": 919,
+      "pushed": "2026-12-14",
+      "full_name": "firecrawl/firecrawl",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v2.11.0"
+    }
+  },
+  {
+    "num": "008",
+    "repo": "D4Vinci/Scrapling",
+    "actions": [],
+    "api": {
+      "stars": 109447,
+      "issues": 5,
+      "pushed": "2026-12-13",
+      "full_name": "D4Vinci/Scrapling",
+      "archived": false,
+      "license": "BSD-3-Clause",
+      "latest": "v0.5.4"
+    }
+  },
+  {
+    "num": "009",
+    "repo": "liangtovi-debug/openclaw-skill-chinese-metaphysics",
+    "actions": [],
+    "api": {
+      "stars": 13,
+      "issues": 0,
+      "pushed": "2026-12-01",
+      "full_name": "liangtovi-debug/openclaw-skill-chinese-metaphysics",
+      "archived": false,
+      "license": "MIT",
+      "latest": "无 Release"
+    }
+  },
+  {
+    "num": "010",
+    "repo": "bazilearner/bazi-textbook",
+    "actions": [],
+    "api": {
+      "stars": 3,
+      "issues": 0,
+      "pushed": "2026-12-04",
+      "full_name": "bazilearner/bazi-textbook",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v1.9.2"
+    }
+  },
+  {
+    "num": "011",
+    "repo": "stanGSA/ZhiMing",
+    "actions": [],
+    "api": {
+      "stars": 110,
+      "issues": 3,
+      "pushed": "2026-12-02",
+      "full_name": "stanGSA/ZhiMing",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v0.2.0"
+    }
+  },
+  {
+    "num": "012",
+    "repo": "asass-11/axu-novel",
+    "actions": [],
+    "api": {
+      "stars": 140,
+      "issues": 0,
+      "pushed": "2026-12-08",
+      "full_name": "asass-11/axu-novel",
+      "archived": false,
+      "license": "NOASSERTION",
+      "latest": "v6.0.0"
+    }
+  },
+  {
+    "num": "013",
+    "repo": "Renhuai123/ziwei-doushu",
+    "actions": [
+      "版本 v6.0-all-humanity → final-edition",
+      "主表「上次更新时间」→ 2026-12-14"
+    ],
+    "api": {
+      "stars": 21329,
+      "issues": 9,
+      "pushed": "2026-12-14",
+      "full_name": "Renhuai123/ziwei-doushu",
+      "archived": false,
+      "license": "MIT",
+      "latest": "final-edition"
+    }
+  },
+  {
+    "num": "014",
+    "repo": "chidiwilliams/buzz",
+    "actions": [
+      "主表「上次更新时间」→ 2026-12-14"
+    ],
+    "api": {
+      "stars": 23490,
+      "issues": 21,
+      "pushed": "2026-12-14",
+      "full_name": "chidiwilliams/buzz",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v1.4.5"
+    }
+  },
+  {
+    "num": "015",
+    "repo": "zerolovesea/Brevia",
+    "actions": [],
+    "api": {
+      "stars": 97,
+      "issues": 2,
+      "pushed": "2026-12-02",
+      "full_name": "zerolovesea/Brevia",
+      "archived": false,
+      "license": "ISC",
+      "latest": "v2.1.3"
+    }
+  },
+  {
+    "num": "016",
+    "repo": "jub0t/Concat",
+    "actions": [],
+    "api": {
+      "stars": 27423,
+      "issues": 361,
+      "pushed": "2026-12-13",
+      "full_name": "jub0t/Concat",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v0.2.14"
+    }
+  },
+  {
+    "num": "017",
+    "repo": "openfilm/openfilm",
+    "actions": [
+      "版本 v0.5.5 → v0.5.7",
+      "主表「上次更新时间」→ 2026-12-14"
+    ],
+    "api": {
+      "stars": 10787,
+      "issues": 12,
+      "pushed": "2026-12-14",
+      "full_name": "openfilm/openfilm",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v0.5.7"
+    }
+  },
+  {
+    "num": "018",
+    "repo": "XxHuberrr/Mineradio-paused",
+    "actions": [],
+    "api": {
+      "stars": 11544,
+      "issues": 417,
+      "pushed": "2026-11-09",
+      "full_name": "XxHuberrr/Mineradio-paused",
+      "archived": false,
+      "license": "NOASSERTION",
+      "latest": "v2.2.0"
+    }
+  },
+  {
+    "num": "019",
+    "repo": "debpalash/VoiceStudio",
+    "actions": [
+      "主表「上次更新时间」→ 2026-12-14"
+    ],
+    "api": {
+      "stars": 127998,
+      "issues": 55,
+      "pushed": "2026-12-14",
+      "full_name": "debpalash/VoiceStudio",
+      "archived": false,
+      "license": "AGPL-3.0",
+      "latest": "v0.6.1"
+    }
+  },
+  {
+    "num": "020",
+    "repo": "yysun/shiqu",
+    "actions": [],
+    "api": {
+      "stars": 5,
+      "issues": 1,
+      "pushed": "2026-12-09",
+      "full_name": "yysun/shiqu",
+      "archived": false,
+      "license": "Apache-2.0",
+      "latest": "v1.0.0"
+    }
+  },
+  {
+    "num": "021",
+    "repo": "tangency-labs/solidcraft",
+    "actions": [
+      "版本 v0.63.0 → v0.65.0",
+      "主表「上次更新时间」→ 2026-12-15"
+    ],
+    "api": {
+      "stars": 21587,
+      "issues": 5998,
+      "pushed": "2026-12-15",
+      "full_name": "tangency-labs/solidcraft",
+      "archived": false,
+      "license": "Apache-2.0",
+      "latest": "v0.65.0"
+    }
+  },
+  {
+    "num": "022",
+    "repo": "DeanChensj/jiangshan-map",
+    "actions": [],
+    "api": {
+      "stars": 10658,
+      "issues": 7,
+      "pushed": "2026-12-14",
+      "full_name": "DeanChensj/jiangshan-map",
+      "archived": false,
+      "license": "GPL-3.0",
+      "latest": "v1.7.0"
+    }
+  },
+  {
+    "num": "023",
+    "repo": "tiebanshenshuapp-bot/tiebanshenshu",
+    "actions": [],
+    "api": {
+      "stars": 2,
+      "issues": 2,
+      "pushed": "2026-12-13",
+      "full_name": "tiebanshenshuapp-bot/tiebanshenshu",
+      "archived": false,
+      "license": "MIT",
+      "latest": "v0.3.0"
+    }
+  },
+  {
+    "num": "024",
+    "repo": "Lyrapower/earth-online-guide",
+    "actions": [],
+    "api": {
+      "stars": 6,
+      "issues": 0,
+      "pushed": "2026-12-13",
+      "full_name": "Lyrapower/earth-online-guide",
+      "archived": false,
+      "license": "MIT",
+      "latest": "无 Release"
+    }
+  },
+  {
+    "num": "025",
+    "repo": "1c7/chinese-independent-developer",
+    "actions": [
+      "主表「上次更新时间」→ 2026-12-15"
+    ],
+    "api": {
+      "stars": 62720,
+      "issues": 7,
+      "pushed": "2026-12-15",
+      "full_name": "1c7/chinese-independent-developer",
+      "archived": false,
+      "license": "无",
+      "latest": "无 Release"
+    }
+  }
+]
