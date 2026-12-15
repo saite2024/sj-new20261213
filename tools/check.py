@@ -5,7 +5,7 @@
 用法:
     python tools/check.py [记录文件路径]
 
-执行 7 项结构自检:
+执行 7 项结构自检 + 第 8 项数字一致性提醒:
   1. 主表行数 == 项目速查段数(文末模板不计)
   2. 每条速查含 亮点/注意/评价 且不超字数上限(200/200/40)
   3. 编号连续、无重复、无跳号
@@ -13,8 +13,10 @@
   5. 分类全部取自标签表;日期均为 YYYY-MM-DD
   6. 速查首行元信息格式合规,段内不得混入定位句/规程外内容
   7. 条目数基线(24):超出给出警告,收录前须先压缩
+  8. [只报不改]注意/评价栏引用的 ⭐/Issue/k Star/百万星 若与元信息行不符,
+     给出「需人工核对」警告——不自动改主观层,由库主决定怎么改。
 
-退出码:0=全部通过;1=存在错误;2=文件不存在。
+退出码:0=自检通过(可带第8项提醒);1=存在错误;2=文件不存在。
 只读,不修改任何文件。
 """
 import re
@@ -203,6 +205,30 @@ def main():
             prev_lab, prev_lab_name = li, r["cat"]
         prev_date = r["date"]
 
+    # ---------- 第8项:主观层数字引用一致性(只报不改) ----------
+    # 机器是事实校验员,不是策展人:这里只提醒,绝不改写亮点/注意/评价。
+    for b in speed_blocks:
+        n = b["num"]
+        meta = b["meta"] or ""
+        ms = re.search(r"⭐([\d,]+)", meta)
+        mi = re.search(r"Issue ([\d,]+)", meta)
+        subjective = " ".join(x for x in (b["note"], b["eval"]) if x)
+        if ms:
+            star = ms.group(1).replace(",", "")
+            for s in re.findall(r"⭐\s*([\d,]+)", subjective):
+                if s.replace(",", "") != star:
+                    warns.append(f"[速查 {n}] 注意/评价写⭐{s}但元信息是⭐{ms.group(1)},需人工核对(机器不改主观层)")
+            k = re.search(r"([\d.]+)\s*k\s*Star", subjective, re.I)
+            if k and abs(float(k.group(1)) - int(star) / 1000) > 1:
+                warns.append(f"[速查 {n}] 注意/评价写{k.group(1)}k Star但元信息是⭐{ms.group(1)},需人工核对")
+            if "百万星" in subjective and int(star) < 200000:
+                warns.append(f"[速查 {n}] 注意/评价写「百万星」但元信息是⭐{ms.group(1)},需人工核对")
+        if mi:
+            issue = mi.group(1).replace(",", "")
+            for s in re.findall(r"(?:Open Issues|Issue)\s*([\d,]+)\s*条", subjective):
+                if s.replace(",", "") != issue:
+                    warns.append(f"[速查 {n}] 注意/评价写Issue {s}条但元信息是Issue {mi.group(1)},需人工核对")
+
     # ---------- 基线 ----------
     if len(main_rows) > BASELINE:
         warns.append(f"[第7条] 条目数 {len(main_rows)} 超基线 {BASELINE},下次收录前须先压缩旧条目措辞(风险点不动)")
@@ -216,7 +242,7 @@ def main():
         for x in errors:
             print("  -", x)
         return 1
-    print("\nOK:7 项自检全部通过")
+    print("\nOK:7 项自检全部通过(第8项数字一致性为人工核对提醒,不计入通过判定)")
     return 0
 
 
