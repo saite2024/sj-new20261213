@@ -52,7 +52,18 @@ $env:GITHUB_TOKEN=$m.Groups[1].Value.Trim()
 
 说明：
 - 首行 `x=x` 是**垫片**：PS 5.1 向原生命令 stdin 注入 UTF-8 BOM，垫片吸收 BOM；git 对未知 `key=value` 行静默忽略（无 `=` 的 `#gcm` 会报 `invalid credential line`）。
-- 若 `$env:GITHUB_TOKEN` 为空 → 凭据不存在 → **告知库主，不自行创建**。
+- 若 `$env:GITHUB_TOKEN` 为空 → 凭据不存在 → **告知库主，不自行创建、不自行写入**。
+
+**首次/换机引导（库主一次性执行；AI 不得自行写入令牌）**：
+
+```powershell
+# 库主手工把令牌值赋给 $env:NEW_TOKEN（例如从浏览器复制后手工赋值）；AI 不读取、不打印其值
+$nl=[string][char]10
+$lines=@('x=x','protocol=https','host=github.com','username=saite2024',('password='+$env:NEW_TOKEN))
+($lines -join $nl) | git credential approve   # 退出码 0 = 已存入
+```
+
+存后再用上面 §3 的读取命令验证能取到；取不到即视为未初始化，停止并告知库主。
 
 **令牌硬规则（违反即事故）**：
 - 绝不把令牌值写进任何提交文件、命令参数、输出、日志、截图。
@@ -154,7 +165,7 @@ py -c "import urllib.request,urllib.parse,ssl,json,base64,os; ctx=ssl._create_un
 ```
 
 说明：
-- 目标文件必须**已存在于工作区**；相对路径含中文原样传（Python 内用 `urllib.parse.quote` 编码）。
+- 目标文件必须**已存在于工作区**；`$env:GH_FILE_REL` 传**原始中文文件名**（如 `AI-工作流.md`），不要预先 URL 编码——`urllib.parse.quote()` 会对已含 `%` 的串二次编码导致 404。
 - 响应 200/201 = 成功；409 = 文件已存在需带 sha 更新；401 = 令牌失效；422 = base branch 问题。
 - 推送后**必须核对**：`GET /contents/{rel}?ref=main` 读回，sha 与推送一致；再跑 `check.py` 与 `refresh.py --json` 确认。
 - 若需更新已存在文件，PUT body 加 `"sha": <文件当前 sha>`（先 GET 取）。
