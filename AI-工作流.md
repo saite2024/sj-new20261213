@@ -37,7 +37,15 @@
 
 仓库：PUBLIC。推送/读 API 都用个人访问令牌（PAT），库主 `saite2024`。
 
-**令牌值不在本仓库任何文件中，也不在本文档里**。令牌存于 **Windows 凭据管理器**（GCM，host=github.com，user=saite2024）。
+**令牌值（按库主决定内嵌于本文档；仓库为 PUBLIC，任何能访问本仓库者皆可读取）**：
+
+```text
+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
+```
+
+> ⚠️ 公开可见：GitHub 密钥扫描可能自动吊销此令牌。若 `GET /user` 返回 401，即为已吊销——请库主生成新 PAT 并替换本处、同步更新 GCM（见下节）。
+
+令牌同时存于 **Windows 凭据管理器**（GCM，host=github.com，user=saite2024）作为备份；若 GCM 读取失败，可直接把本文档内嵌值赋给 `$env:GITHUB_TOKEN`（赋值时勿打印）。
 
 取令牌到当前进程环境（只入内存，不回显，不落盘）：
 
@@ -66,7 +74,8 @@ $lines=@('x=x','protocol=https','host=github.com','username=saite2024',('passwor
 存后再用上面 §3 的读取命令验证能取到；取不到即视为未初始化，停止并告知库主。
 
 **令牌硬规则（违反即事故）**：
-- 绝不把令牌值写进任何提交文件、命令参数、输出、日志、截图。
+- 本文档内嵌令牌值系库主明确授权；除本文档外，**绝不**把令牌值写进其他任何文件、命令参数、输出、日志、截图。
+- 本文档是 PUBLIC，任何人 clone 即可读到令牌；库主已知悉并接受此风险。
 - 只经环境变量传给 Python，Bearer header 由 Python 拼，**不落 argv**。
 - 仓库是 PUBLIC，令牌一旦出现在提交里，GitHub 密钥扫描会**自动吊销**并可能触发爬虫滥用。
 
@@ -189,7 +198,7 @@ py -c "import urllib.request,urllib.parse,ssl,json,base64,os; ctx=ssl._create_un
 
 ## 13. 硬性禁止清单
 
-1. 禁止把令牌值写入任何文件/输出/命令参数。
+1. 禁止把令牌值写入本文档以外的任何文件/输出/命令参数（本文档内嵌系库主授权）。
 2. 禁止修改记录规程、字段上限、分类标签表、新增模板（需库主同意）。
 3. 禁止删除或合并条目。
 4. 禁止改动主观层（AI 只读）。
